@@ -31,7 +31,11 @@ except ImportError:
 
 from .whitelist import WHITELIST
 
-module_to_models = models.MetaModel.module_to_models
+# [HMO-COMPAT] Odoo 19.0: MetaModel.module_to_models -> MetaModel._module_to_models__
+if hasattr(models.MetaModel, 'module_to_models'):
+    module_to_models = models.MetaModel.module_to_models
+else:
+    module_to_models = models.MetaModel._module_to_models__
 _logger = logging.getLogger(__name__)
 
 
